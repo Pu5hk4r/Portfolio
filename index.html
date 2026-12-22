@@ -4,7 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pushkar — AI Engineer</title>
+  <title>Pushkar — Python Backend &amp; Applied AI Developer</title>
+  <meta name="description" content="Pushkar builds Python APIs, LLM-powered agents, and real-time data pipelines. Explore software projects, architecture, and contact information.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pushkar — Python Backend &amp; Applied AI Developer">
+  <meta property="og:description" content="Explore backend engineering, applied AI, and streaming data projects by Pushkar.">
+  <meta name="theme-color" content="#080b14">
   <link
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet">
@@ -42,7 +47,7 @@
       --bg3: #161c2e;
       --border: rgba(255, 255, 255, 0.08);
       --text: #e2e8f0;
-      --muted: #64748b;
+      --muted: #a8b6ca;
       --mono: 'Space Mono', monospace;
       --pad: clamp(1rem, 5vw, 5rem);
       --fog-1: rgba(8, 11, 20, 0.95);
@@ -52,9 +57,9 @@
     }
 
     body.light-theme {
-      --blue: #3b82f6; 
+      --blue: #2563eb; 
       --purple: #7c3aed;
-      --cyan: #059669;
+      --cyan: #047857;
       --orange: #ea580c;
       --bg: #f8fafc;
       --bg2: #f1f5f9;
@@ -271,136 +276,6 @@
     }
     .hero-crosshair::before { width: 1px; height: 100%; left: 50%; top: 0; }
     .hero-crosshair::after  { height: 1px; width: 100%; top: 50%; left: 0; }
-
-    /* ===================== HUD TELEMETRY CLOCK ===================== */
-    .hud-clock-panel {
-      position: absolute;
-      top: 50%;
-      right: 8%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.25rem;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .hud-analog-clock {
-      position: relative;
-      width: 5cm;
-      height: 5cm;
-      border: 2px solid var(--text);
-      border-radius: 50%;
-      background: rgba(8, 11, 20, 0.2);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      flex-shrink: 0;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-    }
-
-    /* Tick marks on clock face using gradient ticks */
-    .hud-analog-clock::before {
-      content: '';
-      position: absolute;
-      top: 6px; bottom: 6px; left: 50%;
-      width: 2px;
-      margin-left: -1px;
-      background: linear-gradient(to bottom, var(--text) 0, var(--text) 8px, transparent 8px, transparent calc(100% - 8px), var(--text) calc(100% - 8px));
-      opacity: 0.6;
-    }
-    
-    .hud-analog-clock::after {
-      content: '';
-      position: absolute;
-      left: 6px; right: 6px; top: 50%;
-      height: 2px;
-      margin-top: -1px;
-      background: linear-gradient(to right, var(--text) 0, var(--text) 8px, transparent 8px, transparent calc(100% - 8px), var(--text) calc(100% - 8px));
-      opacity: 0.6;
-    }
-
-    .hud-analog-clock .hand {
-      position: absolute;
-      bottom: 50%;
-      left: 50%;
-      transform-origin: 50% 100%;
-      background: var(--text);
-      border-radius: 2px;
-    }
-
-    .hud-analog-clock .hour-hand {
-      width: 3.5px;
-      height: 48px;
-      margin-left: -1.75px;
-    }
-
-    .hud-analog-clock .min-hand {
-      width: 2.2px;
-      height: 68px;
-      margin-left: -1.1px;
-    }
-
-    .hud-analog-clock .sec-hand {
-      width: 1px;
-      height: 78px;
-      margin-left: -0.5px;
-      background: var(--cyan);
-    }
-
-    .hud-analog-clock .clock-center {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 7px;
-      height: 7px;
-      background: var(--text);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    .hud-clock-info {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.35rem;
-      font-family: var(--mono);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      text-align: center;
-    }
-
-    #hud-date-text {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    #hud-days-text {
-      font-size: 0.75rem;
-      color: var(--cyan);
-      font-weight: 600;
-    }
-
-    #mobile-nav-clock {
-      display: none;
-      font-family: var(--mono);
-      font-size: 0.65rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-      white-space: nowrap;
-    }
-
-    /* Responsive adjustments for clock telemetry */
-    @media (max-width: 992px) {
-      #mobile-nav-clock {
-        display: inline-block;
-      }
-
-      .hud-clock-panel {
-        display: none !important;
-      }
-    }
 
     .hero-content {
       position: relative;
@@ -1507,14 +1382,52 @@
         width: 60px;
       }
     }
+
+    /* Portfolio refinement — accessible, responsive, progressively enhanced */
+    .skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 2000; padding: .6rem 1rem; background: var(--bg3); color: var(--text); border: 2px solid var(--blue); border-radius: 6px; }
+    .skip-link:focus { top: 1rem; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    section[id] { scroll-margin-top: 72px; }
+    #hero { isolation: isolate; display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.85fr); gap: clamp(2rem,5vw,5rem); min-height: 100svh; padding: 8rem var(--pad) 4rem; background: radial-gradient(ellipse at 82% 35%, rgba(91,141,238,.10), transparent 48%); }
+    #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .25; }
+    .hero-fog { z-index: 1; background: linear-gradient(110deg,var(--fog-1),var(--fog-2) 55%,transparent); pointer-events: none; }
+    .hero-content { padding: 0; max-width: none; min-width: 0; align-self: center; }
+    .hero-name { font-size: clamp(3.2rem,8.5vw,7.3rem); margin-bottom: 1rem; overflow-wrap: anywhere; }
+    .hero-role { line-height: 1.4; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.8rem,2vw,2rem); }
+    .hero-stats .stat-n { font-size: clamp(1.2rem,3vw,2.4rem); }
+    .hero-stats .stat-l { line-height: 1.35; }
+    .hero-desc, .proj-desc, .about-p, .contact-desc { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 1rem; line-height: 1.75; }
+    .btn-outline { border-color: var(--muted); }
+    .hero-system { position: relative; z-index: 3; align-self: center; padding: clamp(1.1rem,2.3vw,2rem); background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 16px 50px rgba(0,0,0,.10); min-width: 0; }
+    .system-kicker { display: block; font: 700 .68rem var(--mono); letter-spacing: .09em; color: var(--cyan); margin-bottom: .7rem; }
+    .hero-system h2 { font-size: clamp(1.4rem,3vw,2.1rem); line-height: 1.15; letter-spacing: -.035em; }
+    .system-intro { margin: .8rem 0 1.2rem; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+    .system-steps { display: grid; gap: 12px; }
+    .system-step { position: relative; width: 100%; border: 1px solid var(--border); border-radius: 10px; background: var(--bg3); color: var(--text); font: 600 .9rem 'Space Grotesk',system-ui,sans-serif; padding: .8rem 1rem; cursor: pointer; text-align: left; transition: border-color .2s,transform .2s; display:flex; align-items:center; gap:.8rem; }
+    .system-step:not(:last-child)::after { content:''; position:absolute; left:1.55rem; bottom:-13px; height:12px; width:2px; background:var(--blue); opacity:.5; }
+    .system-step span { color:var(--cyan); font:700 .72rem var(--mono); }
+    .system-step:hover,.system-step[aria-pressed=true] { border-color:var(--blue); transform:translateX(3px); }
+    .system-step[aria-pressed=true] { box-shadow: inset 3px 0 var(--blue); }
+    .system-detail { min-height: 5rem; margin:1rem 0 .7rem; padding:.75rem .9rem; border-left:2px solid var(--blue); color:var(--muted); font-size:.92rem; line-height:1.6; background:var(--bg3); border-radius:0 8px 8px 0; }
+    .game-status { padding: .65rem 1rem; color: #a7f3d0; background: #08130e; font-size:.82rem; }
+    .game-controls { flex-wrap: wrap; }
+    .gc-btn:disabled { opacity:.55; cursor:not-allowed; }
+    .nav-links { gap:clamp(.75rem,1.7vw,2rem); }
+    .reveal { opacity: 1; transform: none; }
+    .reveal-enabled .reveal:not(.in) { opacity:0; transform:translateY(24px); }
+    @media (max-width: 920px) { #hero { grid-template-columns: minmax(0,1fr); gap:2.5rem; padding-top: 7rem; } .hero-system { width:100%; max-width:650px; } .hero-content { max-width:720px; } }
+    @media (max-width: 560px) { #hero { padding-top:6.5rem; } .hero-btns { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:.65rem; } .hero-btns .btn { min-width:0; white-space:normal; padding:.75rem .5rem; text-align:center; } .hero-stats { gap:.6rem; } .stat-l { letter-spacing:0; } #nav { gap:.7rem; } #theme-text { display:none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *::before, *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } .reveal-enabled .reveal:not(.in) { opacity:1; transform:none; } }
   </style>
 </head>
 
 <body>
 
   <!-- ═══ NAV ═══ -->
-  <nav id="nav">
-    <div class="nav-brand">pushkar.dev</div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav id="nav" aria-label="Primary">
+    <a class="nav-brand" href="#hero" aria-label="Pushkar — home">pushkar.dev</a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -1524,86 +1437,75 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div style="display: flex; gap: 1rem; align-items: center;">
-      <span id="mobile-nav-clock">--:-- IST · --/--/----</span>
       <button id="theme-toggle" aria-label="Toggle Theme" style="background:none; border:none; color:var(--text); cursor:pointer; font-size:0.8rem; font-weight: 600; font-family: 'Space Grotesk', sans-serif; display: flex; gap: 0.4rem; align-items: center; justify-content: center; letter-spacing: 0.05em; text-transform: uppercase;">
         <span id="theme-icon">☀️</span> <span id="theme-text">Day Mode</span>
       </button>
-      <button id="ham-btn" aria-label="Menu">
+      <button id="ham-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
-  <div id="mobile-nav">
+  <nav id="mobile-nav" aria-label="Mobile navigation">
     <a href="#about" onclick="closeMob()">About</a>
     <a href="#projects" onclick="closeMob()">Projects</a>
     <a href="#skills" onclick="closeMob()">Skills</a>
     <a href="#resume" onclick="closeMob()">Resume</a>
     <a href="#game" onclick="closeMob()">Lab</a>
     <a href="#contact" onclick="closeMob()">Contact</a>
-  </div>
+  </nav>
 
+  <main id="main-content">
   <!-- ═══ HERO ═══ -->
   <section id="hero">
-    <canvas id="hero-canvas"></canvas>
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-fog"></div>
-    <div id="hero-overlay">
-      <div class="hero-corner-mark">Tensor Field · Active</div>
-      <div class="hero-crosshair"></div>
-      
-      <!-- HUD Analog and Digital Clock Telemetry -->
-      <div class="hud-clock-panel">
-        <div class="hud-analog-clock" title="India Standard Time (IST)">
-          <div class="hand hour-hand" id="hud-clock-hour"></div>
-          <div class="hand min-hand" id="hud-clock-min"></div>
-          <div class="hand sec-hand" id="hud-clock-sec"></div>
-          <div class="clock-center"></div>
-        </div>
-        <div class="hud-clock-info">
-          <div id="hud-date-text">--/--/----</div>
-          <div id="hud-days-text">-- Days Left for 2027</div>
-        </div>
-      </div>
-    </div>
     <div class="hero-content">
       <div class="hero-pill">
         <div class="hero-pill-dot"></div>
         Available · Delhi, India
       </div>
-      <div class="hero-name">
-        Hi, I'm<br><span class="accent">Pushkar</span>
-      </div>
+      <h1 class="hero-name">Hi, I'm<br><span class="accent">Pushkar</span></h1>
       <div class="hero-role">
-        <strong>AI Engineer</strong> · Full Stack Python Dev · Data Pipelines
+        <strong>Python Backend &amp; Applied AI Developer</strong>
       </div>
       <p class="hero-desc">
-        Building production-grade AI systems —<br>
-        LangGraph agents, RAG pipelines, Kafka/Spark infrastructure.<br>
-        Things that actually ship and actually work.
+        I build Python APIs, intelligent agent workflows, and real-time data pipelines — from system design to cloud deployment.
       </p>
       <div class="hero-btns">
         <a href="#projects" class="btn btn-solid">View Projects →</a>
-        <a href="#resume" class="btn btn-outline">Resume</a>
+        <a href="pushkar_resume.pdf" download class="btn btn-outline">Download resume ↓</a>
         <a href="#contact" class="btn btn-outline">Contact Me</a>
+        <a href="https://github.com/Pu5hk4r" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub ↗</a>
       </div>
       <div class="hero-stats">
         <div>
-          <div class="stat-n"><em>10</em>+</div>
-          <div class="stat-l">Projects Shipped</div>
+          <div class="stat-n"><em>7</em></div>
+          <div class="stat-l">Featured projects</div>
         </div>
         <div>
           <div class="stat-n">Live</div>
           <div class="stat-l">GCP Deployed</div>
         </div>
         <div>
-          <div class="stat-n">LLM</div>
-          <div class="stat-l">Agent Architect</div>
+          <div class="stat-n">Python</div>
+          <div class="stat-l">Core language</div>
         </div>
-        <div>
-          <div class="stat-n">Open</div>
-          <div class="stat-l">To Opportunities</div>
-        </div>
+
       </div>
     </div>
+    <aside class="hero-system" aria-label="Code review agent workflow">
+      <span class="system-kicker">FEATURED ENGINEERING PROJECT</span>
+      <h2>Code Review AI Agent</h2>
+      <p class="system-intro">Explore the path from a GitHub pull request to automated feedback.</p>
+      <div class="system-steps">
+        <button type="button" class="system-step" aria-pressed="true" data-system-step="0"><span>01</span> GitHub webhook</button>
+        <button type="button" class="system-step" aria-pressed="false" data-system-step="1"><span>02</span> FastAPI &amp; LangGraph</button>
+        <button type="button" class="system-step" aria-pressed="false" data-system-step="2"><span>03</span> Retrieval &amp; LLM</button>
+        <button type="button" class="system-step" aria-pressed="false" data-system-step="3"><span>04</span> Review &amp; persistence</button>
+      </div>
+      <div id="system-detail" class="system-detail" aria-live="polite">A GitHub webhook starts the workflow when a pull request is updated.</div>
+      <a href="https://github.com/Pu5hk4r/CODEREVIEW-AI-AGENT" target="_blank" rel="noopener noreferrer" class="proj-link">Explore the repository →</a>
+    </aside>
   </section>
 
   <!-- ═══ ABOUT ═══ -->
@@ -1612,12 +1514,11 @@
     <h2 class="sec-title">Who I am</h2>
     <div class="about-grid reveal">
       <div>
-        <p class="about-lead">Full Stack Python Developer & AI Engineer building things that go beyond demos.</p>
+        <p class="about-lead">Python backend developer focused on applied AI and reliable software systems.</p>
         <p class="about-p">My flagship project is a <strong>LangGraph-powered GitHub PR Review Agent</strong> — Groq +
-          LLaMA 3.1 70B, pgvector RAG, GitHub webhooks, deployed live on GCP Cloud Run. It reviews code like a senior
-          engineer, automatically.</p>
+          LLaMA 3.1 70B, pgvector RAG, GitHub webhooks, deployed live on GCP Cloud Run. It retrieves codebase context and generates actionable review feedback.</p>
         <p class="about-p">I also build <strong>real-time data pipelines</strong> with Kafka, Spark and Airflow, and
-          full-stack apps with FastAPI backends and React frontends. I care about production-ready, not demo-ready.</p>
+          full-stack apps with FastAPI backends and React frontends. I focus on implementation, integration, and deployment.</p>
         <div class="chips">
           <span class="chip chip-b">Agentic AI</span>
           <span class="chip chip-b">RAG Systems</span>
@@ -1696,18 +1597,18 @@
           <div class="proj-body">
             <div class="proj-badge">★ Flagship · Live on GCP Cloud Run</div>
             <div class="proj-name">CODEREVIEW-AI-AGENT</div>
-            <p class="proj-desc">AI agent that reviews GitHub PRs like a senior engineer — triggered via webhooks,
+            <p class="proj-desc">AI agent that automates GitHub pull request reviews — triggered via webhooks,
               fetches diffs, retrieves codebase context via RAG, posts structured inline comments.</p>
             <ul class="proj-list">
               <li>LangGraph stateful: fetch → analyze → review → post</li>
-              <li>Groq + LLaMA 3.1 70B for blazing-fast reviews</li>
+              <li>Groq + LLaMA 3.1 70B for review generation</li>
               <li>pgvector RAG for codebase-aware context</li>
               <li>FastAPI + async SQLAlchemy + GCP Cloud Run</li>
             </ul>
             <div class="tags"><span class="tag">LangGraph</span><span class="tag">Groq</span><span
                 class="tag">pgvector</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span
                 class="tag">Docker</span><span class="tag">GCP</span><span class="tag">React</span></div>
-            <a href="https://github.com/Pu5hk4r/CODEREVIEW-AI-AGENT" target="_blank" class="proj-link">View on GitHub
+            <a href="https://github.com/Pu5hk4r/CODEREVIEW-AI-AGENT" target="_blank" rel="noopener noreferrer" class="proj-link">View on GitHub
               →</a>
           </div>
         </div>
@@ -1731,26 +1632,26 @@
 
       <div class="proj-card reveal">
         <div class="proj-img-wrap">
-          <img class="proj-img"
+          <img loading="lazy" decoding="async" class="proj-img"
             src="https://github.com/Pu5hk4r/API-Monitor-Analytics/raw/main/API-Analytics-Architecture.png"
             alt="API Monitor Analytics architecture" onerror="this.style.display='none'">
           <div class="overlay">FastAPI · React · Firebase · Gemini AI</div>
         </div>
         <div class="proj-body">
           <div class="proj-name">📊 API Monitor Analytics</div>
-          <p class="proj-desc">Production-grade API monitoring and alerting with FastAPI, React, Firebase auth, Gemini
+          <p class="proj-desc">API monitoring and alerting with FastAPI, React, Firebase auth, Gemini
             AI diagnostics, and real-time uptime metrics.</p>
           <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span
               class="tag">Firebase</span><span class="tag">Gemini AI</span><span class="tag">SQLite</span><span
               class="tag">Docker</span><span class="tag">Tailwind</span></div>
-          <a href="https://github.com/Pu5hk4r/API-Monitor-Analytics" target="_blank" class="proj-link">GitHub →</a>
+          <a href="https://github.com/Pu5hk4r/API-Monitor-Analytics" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
         </div>
       </div>
 
       <!-- TAXI -->
       <div class="proj-card reveal">
         <div class="proj-img-wrap">
-          <img class="proj-img" src="https://github.com/Pu5hk4r/taxi-demand-pipeline/raw/main/assets/Animation.gif"
+          <img loading="lazy" decoding="async" class="proj-img" src="https://github.com/Pu5hk4r/taxi-demand-pipeline/raw/main/assets/Animation.gif"
             alt="Taxi Demand Pipeline" onerror="this.style.display='none'">
           <div class="overlay">Live Dashboard · Kafka → Spark → ML</div>
         </div>
@@ -1760,14 +1661,14 @@
             Airflow retraining → live dashboard.</p>
           <div class="tags"><span class="tag">Kafka</span><span class="tag">PySpark</span><span
               class="tag">Airflow</span><span class="tag">PostgreSQL</span><span class="tag">Random Forest</span></div>
-          <a href="https://github.com/Pu5hk4r/RealTimeTaxiDemandPipeline" target="_blank" class="proj-link">GitHub →</a>
+          <a href="https://github.com/Pu5hk4r/RealTimeTaxiDemandPipeline" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
         </div>
       </div>
 
       <!-- SMARTBANK -->
       <div class="proj-card reveal">
         <div class="proj-img-wrap">
-          <img class="proj-img"
+          <img loading="lazy" decoding="async" class="proj-img"
             src="https://github.com/Pu5hk4r/SmartBankLoanManagementSystem/raw/main/assets/AnimationAdmin.gif"
             alt="SmartBank Dashboard" onerror="this.style.display='none'">
           <div class="overlay">Admin Dashboard · Loan Approval · ML Risk Score</div>
@@ -1778,7 +1679,7 @@
             real-time installment calculation.</p>
           <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span
               class="tag">PostgreSQL</span><span class="tag">scikit-learn</span><span class="tag">JWT</span></div>
-          <a href="https://github.com/Pu5hk4r/SmartBankLoanManagementSystem" target="_blank" class="proj-link">GitHub
+          <a href="https://github.com/Pu5hk4r/SmartBankLoanManagementSystem" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub
             →</a>
         </div>
       </div>
@@ -1786,7 +1687,7 @@
       <!-- BRAIN -->
       <div class="proj-card reveal">
         <div class="proj-img-wrap">
-          <img class="proj-img"
+          <img loading="lazy" decoding="async" class="proj-img"
             src="https://github.com/Pu5hk4r/BrainTumourDetection/raw/main/Assets/AnimationBrain-min.gif"
             alt="Brain Tumour Detection" onerror="this.style.display='none'">
           <div class="overlay">CNN · MRI Classification · Flask</div>
@@ -1797,14 +1698,14 @@
             and MongoDB Atlas.</p>
           <div class="tags"><span class="tag">CNN</span><span class="tag">Keras</span><span
               class="tag">Flask</span><span class="tag">OpenCV</span><span class="tag">MongoDB</span></div>
-          <a href="https://github.com/Pu5hk4r/BrainTumourDetection" target="_blank" class="proj-link">GitHub →</a>
+          <a href="https://github.com/Pu5hk4r/BrainTumourDetection" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
         </div>
       </div>
 
       <!-- PLANT AI -->
       <div class="proj-card reveal">
         <div class="proj-img-wrap">
-          <img class="proj-img"
+          <img loading="lazy" decoding="async" class="proj-img"
             src="https://raw.githubusercontent.com/Pu5hk4r/Plant_AI/main/Plant_AI-master/Assets/A-Standard-CNN-Model-for-Paddy-Leaves-Classification.png"
             alt="Plant AI model visualization" onerror="this.style.display='none'">
           <div class="overlay">Plant disease classification · ResNet-34 · PyTorch</div>
@@ -1815,14 +1716,14 @@
             prediction through a Flask app.</p>
           <div class="tags"><span class="tag">PyTorch</span><span class="tag">ResNet-34</span><span
               class="tag">Flask</span><span class="tag">Computer Vision</span></div>
-          <a href="https://github.com/Pu5hk4r/Plant_AI" target="_blank" class="proj-link">GitHub →</a>
+          <a href="https://github.com/Pu5hk4r/Plant_AI" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
         </div>
       </div>
 
       <!-- RAG PDF -->
       <div class="proj-card reveal">
         <div class="proj-img-wrap">
-          <img class="proj-img" src="https://github.com/Pu5hk4r/RAGPdfChatBot/raw/main/pdf_bot.png"
+          <img loading="lazy" decoding="async" class="proj-img" src="https://github.com/Pu5hk4r/RAGPdfChatBot/raw/main/pdf_bot.png"
             alt="RAG PDF Chatbot" onerror="this.style.display='none'">
           <div class="overlay">LangChain · Vector Search · PDF Q&A</div>
         </div>
@@ -1832,7 +1733,7 @@
             context-aware queries.</p>
           <div class="tags"><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Vector
               DB</span><span class="tag">Python</span></div>
-          <a href="https://github.com/Pu5hk4r/RAGPdfChatBot" target="_blank" class="proj-link">GitHub →</a>
+          <a href="https://github.com/Pu5hk4r/RAGPdfChatBot" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
         </div>
       </div>
 
@@ -1844,43 +1745,14 @@
     <div class="sec-eyebrow">Skills</div>
     <h2 class="sec-title">Tech Stack</h2>
     <div class="skills-grid reveal">
-      <div class="sk-card">
-        <div class="sk-title">⚡ AI / ML</div>
-        <div class="sk-pills"><span class="sk-pill">LangGraph</span><span class="sk-pill">LangChain</span><span
-            class="sk-pill">Groq</span><span class="sk-pill">RAG</span><span class="sk-pill">pgvector</span><span
-            class="sk-pill">PyTorch</span><span class="sk-pill">TensorFlow</span><span
-            class="sk-pill">scikit-learn</span><span class="sk-pill">HuggingFace</span></div>
-      </div>
-      <div class="sk-card">
-        <div class="sk-title">🔧 Backend</div>
-        <div class="sk-pills"><span class="sk-pill">FastAPI</span><span class="sk-pill">Flask</span><span
-            class="sk-pill">Django</span><span class="sk-pill">async SQLAlchemy</span><span
-            class="sk-pill">PostgreSQL</span><span class="sk-pill">MongoDB</span><span class="sk-pill">JWT
-            Auth</span><span class="sk-pill">REST APIs</span></div>
-      </div>
-      <div class="sk-card">
-        <div class="sk-title">🌊 Data Engineering</div>
-        <div class="sk-pills"><span class="sk-pill">Apache Kafka</span><span class="sk-pill">Apache Spark</span><span
-            class="sk-pill">PySpark</span><span class="sk-pill">Airflow</span><span class="sk-pill">Pandas</span><span
-            class="sk-pill">NumPy</span></div>
-      </div>
-      <div class="sk-card">
-        <div class="sk-title">🌐 Frontend</div>
-        <div class="sk-pills"><span class="sk-pill">React</span><span class="sk-pill">TypeScript</span><span
-            class="sk-pill">JavaScript</span><span class="sk-pill">Node.js</span><span class="sk-pill">Tailwind
-            CSS</span></div>
-      </div>
-      <div class="sk-card">
-        <div class="sk-title">☁️ DevOps & Cloud</div>
-        <div class="sk-pills"><span class="sk-pill">Docker</span><span class="sk-pill">GCP Cloud Run</span><span
-            class="sk-pill">GitHub Actions</span><span class="sk-pill">Cloud SQL</span><span
-            class="sk-pill">Nginx</span></div>
-      </div>
-      <div class="sk-card">
-        <div class="sk-title">💻 Languages</div>
-        <div class="sk-pills"><span class="sk-pill">Python</span><span class="sk-pill">JavaScript</span><span
-            class="sk-pill">TypeScript</span><span class="sk-pill">C++</span><span class="sk-pill">SQL</span></div>
-      </div>
+      <div class="sk-card"><div class="sk-title">Backend engineering</div><div class="sk-pills">
+        <span class="sk-pill">Python</span><span class="sk-pill">FastAPI</span><span class="sk-pill">SQLAlchemy</span><span class="sk-pill">PostgreSQL</span><span class="sk-pill">REST APIs</span></div></div>
+      <div class="sk-card"><div class="sk-title">Applied AI</div><div class="sk-pills">
+        <span class="sk-pill">LangGraph</span><span class="sk-pill">LangChain</span><span class="sk-pill">RAG</span><span class="sk-pill">pgvector</span><span class="sk-pill">PyTorch</span></div></div>
+      <div class="sk-card"><div class="sk-title">Data engineering</div><div class="sk-pills">
+        <span class="sk-pill">Kafka</span><span class="sk-pill">Spark</span><span class="sk-pill">Airflow</span><span class="sk-pill">Pandas</span></div></div>
+      <div class="sk-card"><div class="sk-title">Frontend &amp; deployment</div><div class="sk-pills">
+        <span class="sk-pill">React</span><span class="sk-pill">JavaScript</span><span class="sk-pill">Docker</span><span class="sk-pill">Cloud Run</span><span class="sk-pill">Git</span></div></div>
     </div>
   </section>
 
@@ -1892,8 +1764,8 @@
       <div class="resume-actions">
         <!-- Resume PDF download link -->
         <a href="pushkar_resume.pdf" download class="btn btn-solid">↓ Download PDF</a>
-        <a href="https://github.com/Pu5hk4r" target="_blank" class="btn btn-outline">GitHub ↗</a>
-        <a href="https://linkedin.com/in/pushkar25" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+        <a href="https://github.com/Pu5hk4r" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub ↗</a>
+        <a href="https://linkedin.com/in/pushkar25" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn ↗</a>
       </div>
       <div class="resume-card reveal">
 
@@ -1901,15 +1773,15 @@
           <div class="r-head">
             <div>
               <div class="r-name">Pushkar</div>
-              <div class="r-title-line">Full Stack Python Developer · AI/ML Engineer · Data Engineer</div>
+              <div class="r-title-line">Python Backend &amp; Applied AI Developer</div>
             </div>
             <div class="r-contacts">
               <div class="r-contact">📍 Delhi, India (NCR)</div>
               <div class="r-contact">✉️ <a href="mailto:pushstack25@gmail.com">pushstack25@gmail.com</a></div>
-              <div class="r-contact">🐙 <a href="https://github.com/Pu5hk4r" target="_blank">github.com/Pu5hk4r</a>
+              <div class="r-contact">🐙 <a href="https://github.com/Pu5hk4r" target="_blank" rel="noopener noreferrer">github.com/Pu5hk4r</a>
               </div>
               <div class="r-contact">💼 <a href="https://linkedin.com/in/pushkar25"
-                  target="_blank">linkedin.com/in/pushkar25</a></div>
+                  target="_blank" rel="noopener noreferrer">linkedin.com/in/pushkar25</a></div>
               <div class="r-contact">⚡ Immediate Availability</div>
             </div>
           </div>
@@ -2029,18 +1901,18 @@
     <div class="sec-eyebrow">Lab</div>
     <h2 class="sec-title">Particle Collider</h2>
     <p style="font-family:var(--mono);color:var(--muted);font-size:0.83rem;max-width:480px;margin-bottom:0;">
-      Three.js physics simulation. Add particles, watch them orbit and collide.
+      An interactive particle simulation. Add particles, adjust speed and collision power, and observe their motion.
     </p>
     <div class="game-container">
       <!-- Controls sit ABOVE canvas — never overlap on any screen -->
       <div class="game-controls">
         <div class="gc-group">
           <span class="gc-label">Speed</span>
-          <input type="range" id="g-speed" min="1" max="200" value="100">
+          <input aria-label="Simulation speed" type="range" id="g-speed" min="1" max="200" value="100">
         </div>
         <div class="gc-group">
           <span class="gc-label">Power</span>
-          <input type="range" id="g-power" min="1" max="100" value="75">
+          <input aria-label="Collision power" type="range" id="g-power" min="1" max="100" value="75">
         </div>
         <button class="gc-btn" onclick="gAudio()">🔊 Audio</button>
         <button class="gc-btn" onclick="gAddP()">+ Particle</button>
@@ -2049,7 +1921,8 @@
         <div class="gc-stat">Particles: <span id="g-pc">0</span></div>
         <div class="gc-stat">Collisions: <span id="g-cc">0</span></div>
       </div>
-      <canvas id="game-canvas"></canvas>
+      <p id="game-status" class="game-status" role="status">Starting simulation…</p>
+      <canvas id="game-canvas" aria-label="Particle collider visualization"></canvas>
     </div>
   </section>
 
@@ -2063,14 +1936,14 @@
         <p class="contact-desc">Open to AI/ML, backend, or data engineering roles. Also happy to collaborate on
           interesting projects. I reply within 24 hours.</p>
         <div class="social-list">
-          <a href="https://github.com/Pu5hk4r" target="_blank" class="social-link">
+          <a href="https://github.com/Pu5hk4r" target="_blank" rel="noopener noreferrer" class="social-link">
             <div class="social-icon" style="background:rgba(255,255,255,0.07)">🐙</div>
             <div>
               <div class="social-meta">GitHub</div>
               <div class="social-val">github.com/Pu5hk4r</div>
             </div>
           </a>
-          <a href="https://linkedin.com/in/pushkar25" target="_blank" class="social-link">
+          <a href="https://linkedin.com/in/pushkar25" target="_blank" rel="noopener noreferrer" class="social-link">
             <div class="social-icon" style="background:rgba(0,119,181,0.15)">💼</div>
             <div>
               <div class="social-meta">LinkedIn</div>
@@ -2084,7 +1957,7 @@
               <div class="social-val">pushstack25@gmail.com</div>
             </div>
           </a>
-          <a href="https://peerlist.io/pushkar0ne" target="_blank" class="social-link">
+          <a href="https://peerlist.io/pushkar0ne" target="_blank" rel="noopener noreferrer" class="social-link">
             <div class="social-icon" style="background:rgba(6,214,160,0.1)">🟢</div>
             <div>
               <div class="social-meta">Peerlist</div>
@@ -2098,17 +1971,17 @@
         <form id="contact-form" action="https://formspree.io/f/mbdpeykg" method="POST">
           <div class="form-row">
             <div class="form-group">
-              <label>Name *</label>
-              <input type="text" name="name" placeholder="Your name" required>
+              <label for="contact-name">Name *</label>
+              <input type="text" id="contact-name" name="name" placeholder="Your name" required>
             </div>
             <div class="form-group">
-              <label>Email *</label>
-              <input type="email" name="email" placeholder="you@email.com" required>
+              <label for="contact-email">Email *</label>
+              <input type="email" id="contact-email" name="email" placeholder="you@email.com" required>
             </div>
           </div>
           <div class="form-group">
-            <label>Reason</label>
-            <select name="subject">
+            <label for="contact-subject">Reason</label>
+            <select id="contact-subject" name="subject">
               <option value="">Select...</option>
               <option>Job / Internship Opportunity</option>
               <option>Freelance Project</option>
@@ -2118,16 +1991,18 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Message *</label>
-            <textarea name="message" placeholder="What are you working on?" required></textarea>
+            <label for="contact-message">Message *</label>
+            <textarea id="contact-message" name="message" placeholder="What are you working on?" required></textarea>
           </div>
           <input type="text" name="_gotcha" style="display:none">
           <button type="submit" class="form-btn" id="form-btn">Send Message →</button>
-          <div id="form-msg"></div>
+          <div id="form-msg" role="status" aria-live="polite"></div>
         </form>
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ═══ FOOTER ═══ -->
   <footer>
@@ -2143,72 +2018,18 @@
     /* ─── Dynamic footer year ─── */
     document.getElementById('footer-year').textContent = new Date().getFullYear();
 
-    /* ─── HUD Telemetry India Time & 2027 Countdown ─── */
-    (function () {
-      function updateClock() {
-        const now = new Date();
-        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-        const ist = new Date(utc + (3600000 * 5.5)); // India offset UTC+5.5
-
-        // Time calculations for hands
-        const hours = ist.getHours();
-        const minutes = ist.getMinutes();
-        const seconds = ist.getSeconds();
-
-        const hrDeg = ((hours % 12) * 30) + (minutes * 0.5);
-        const minDeg = (minutes * 6) + (seconds * 0.1);
-        const secDeg = seconds * 6;
-
-        document.getElementById('hud-clock-hour').style.transform = `rotate(${hrDeg}deg)`;
-        document.getElementById('hud-clock-min').style.transform = `rotate(${minDeg}deg)`;
-        document.getElementById('hud-clock-sec').style.transform = `rotate(${secDeg}deg)`;
-
-        // Date String: DD/MM/YYYY
-        const day = ist.getDate() < 10 ? '0' + ist.getDate() : ist.getDate();
-        const month = (ist.getMonth() + 1) < 10 ? '0' + (ist.getMonth() + 1) : (ist.getMonth() + 1);
-        const year = ist.getFullYear();
-        document.getElementById('hud-date-text').textContent = `${day}/${month}/${year}`;
-
-        // Mobile Digital Clock String: H:MM AM/PM · DD/MM/YYYY
-        const displayHours = hours % 12 || 12;
-        const displayMinutes = minutes < 10 ? '0' + minutes : minutes;
-        const ampm = hours >= 12 ? 'PM' : 'AM';
-        const mobileClockText = `${displayHours}:${displayMinutes} ${ampm} · ${day}/${month}/${year}`;
-        
-        const mobileClockEl = document.getElementById('mobile-nav-clock');
-        if (mobileClockEl) {
-          mobileClockEl.textContent = mobileClockText;
-        }
-
-        // Days left for 2027
-        const midnightToday = new Date(ist.getFullYear(), ist.getMonth(), ist.getDate());
-        const midnight2027 = new Date(2027, 0, 1);
-        const diffTime = midnight2027 - midnightToday;
-        const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
-        
-        if (diffDays > 0) {
-          document.getElementById('hud-days-text').textContent = `${diffDays} Days Left for 2027`;
-        } else if (diffDays === 0) {
-          document.getElementById('hud-days-text').textContent = `Welcome to 2027!`;
-        } else {
-          document.getElementById('hud-days-text').textContent = `Year 2027 Active`;
-        }
-      }
-
-      updateClock();
-      setInterval(updateClock, 1000);
-    })();
-
     /* ─── Mobile nav ─── */
     const hamBtn = document.getElementById('ham-btn');
     const mobileNav = document.getElementById('mobile-nav');
     hamBtn.addEventListener('click', () => {
       hamBtn.classList.toggle('active');
-      mobileNav.classList.toggle('open');
+      const open = mobileNav.classList.toggle('open');
+      hamBtn.setAttribute('aria-expanded', String(open));
     });
     function closeMob() {
       hamBtn.classList.remove('active');
       mobileNav.classList.remove('open');
+      hamBtn.setAttribute('aria-expanded', 'false');
     }
 
     /* ─── Theme Toggle ─── */
@@ -2222,16 +2043,17 @@
         document.body.classList.add('light-theme');
         themeIcon.textContent = '🌙';
         if (themeText) themeText.textContent = 'Night Mode';
-        localStorage.setItem(THEME_KEY, 'light');
+        try { localStorage.setItem(THEME_KEY, 'light'); } catch {}
       } else {
         document.body.classList.remove('light-theme');
         themeIcon.textContent = '☀️';
         if (themeText) themeText.textContent = 'Day Mode';
-        localStorage.setItem(THEME_KEY, 'dark');
+        try { localStorage.setItem(THEME_KEY, 'dark'); } catch {}
       }
     }
 
-    const savedTheme = localStorage.getItem(THEME_KEY);
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem(THEME_KEY); } catch {}
     if (savedTheme === 'light') {
       setTheme(true);
     } else if (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
@@ -2245,14 +2067,34 @@
       setTheme(!isLight);
     });
 
-    /* ─── Scroll reveal ─── */
-    const revealObs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+    /* ─── Interactive architecture ─── */
+    const stepDetails = [
+      'A GitHub webhook starts the workflow when a pull request is updated.',
+      'FastAPI receives the event and starts the LangGraph workflow to analyze the changes.',
+      'Codebase context is retrieved with pgvector and provided to the language model for review generation.',
+      'Structured review comments are posted back to GitHub; PostgreSQL supports persistence.'
+    ];
+    document.querySelectorAll('[data-system-step]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-system-step]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        document.getElementById('system-detail').textContent = stepDetails[Number(button.dataset.systemStep)];
+      });
+    });
 
-    /* ─── HERO Three.js ─── */
+    /* ─── Scroll reveal (not required for any content) ─── */
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      document.documentElement.classList.add('reveal-enabled');
+      const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+    }
+
+    /* ─── Optional HERO Three.js ─── */
     (function () {
+      if (reducedMotion || typeof THREE === 'undefined') return;
+      try {
       const canvas = document.getElementById('hero-canvas');
       const W = window.innerWidth, H = window.innerHeight;
       const scene = new THREE.Scene();
@@ -2266,7 +2108,7 @@
       camera.lookAt(0, -1, 0);
 
       // ─── Mesh Geometry ─────────────────────────────────────────────────────────
-      const SEGS = 120;
+      const SEGS = window.innerWidth < 768 ? 48 : 80;
       const SIZE = 36;
       const geo = new THREE.PlaneGeometry(SIZE, SIZE, SEGS, SEGS);
       geo.rotateX(-Math.PI / 2);
@@ -2436,7 +2278,9 @@
 
       // ─── Animate ──────────────────────────────────────────────────────────────
       (function loop() {
+        if (canvas.hidden) return;
         requestAnimationFrame(loop);
+        if (document.hidden || document.getElementById('hero').getBoundingClientRect().bottom < 0) return;
         const t = clock.getElapsedTime();
 
         // Smooth mouse
@@ -2491,143 +2335,15 @@
         mat2.uniforms.uTime.value = t + 1.5;
         mat2.uniforms.uMouse.value.copy(mouse);
 
-        renderer.render(scene, camera);
-      })();
-    })();
-
-    /* ─── GAME Three.js ─── */
-    let gScene, gCam, gRend, gParticles = [], gDM = [], gPlasma = [], gAudioCtx, gCollisions = 0;
-    const G_TR = 20;
-
-    function gAudio() {
-      if (!gAudioCtx) gAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    function gPlaySound() {
-      if (!gAudioCtx) return;
-      const o1 = gAudioCtx.createOscillator(), o2 = gAudioCtx.createOscillator(), g = gAudioCtx.createGain();
-      o1.connect(g); o2.connect(g); g.connect(gAudioCtx.destination);
-      o1.frequency.setValueAtTime(440 + Math.random() * 220, gAudioCtx.currentTime);
-      o2.frequency.setValueAtTime(220 + Math.random() * 110, gAudioCtx.currentTime);
-      o1.type = 'sine'; o2.type = 'square';
-      g.gain.setValueAtTime(0.1, gAudioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, gAudioCtx.currentTime + 0.3);
-      o1.start(); o2.start();
-      o1.stop(gAudioCtx.currentTime + 0.3);
-      o2.stop(gAudioCtx.currentTime + 0.3);
-    }
-
-    (function initGame() {
-      const canvas = document.getElementById('game-canvas');
-      const w = canvas.clientWidth || canvas.parentElement.clientWidth;
-      const h = parseInt(getComputedStyle(canvas).height) || 360;
-
-      gScene = new THREE.Scene();
-      gCam = new THREE.PerspectiveCamera(75, w / h, 0.1, 1000);
-      gRend = new THREE.WebGLRenderer({ canvas, antialias: true });
-      gRend.setSize(w, h);
-      gRend.setPixelRatio(Math.min(devicePixelRatio, 2));
-      gRend.setClearColor(0x000000, 1);
-
-      const tubeMat = new THREE.MeshPhongMaterial({ color: 0x06d6a0, transparent: true, opacity: 0.1, wireframe: true });
-      gScene.add(new THREE.Mesh(new THREE.TorusGeometry(G_TR, 2, 32, 100), tubeMat));
-
-      const pl = new THREE.PointLight(0xffffff, 1); pl.position.set(0, 0, 50); gScene.add(pl);
-      gScene.add(new THREE.AmbientLight(0x111111));
-      gCam.position.z = 50;
-
-      window.addEventListener('resize', () => {
-        const cw = canvas.clientWidth || canvas.parentElement.clientWidth;
-        const ch = parseInt(getComputedStyle(canvas).height) || 360;
-        gCam.aspect = cw / ch;
-        gCam.updateProjectionMatrix();
-        gRend.setSize(cw, ch);
-      });
-
-      gLoop();
-    })();
-
-    function gAddP() {
-      const cols = [0x06d6a0, 0x5b8dee, 0x8b5cf6, 0xf97316];
-      const col = cols[Math.floor(Math.random() * cols.length)];
-      const mat = new THREE.MeshPhongMaterial({ color: col, emissive: col, emissiveIntensity: 0.6 });
-      const p = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 16), mat);
-      p.userData = {
-        angle: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.02 + 0.01,
-        dir: Math.random() > 0.5 ? 1 : -1,
-        phase: Math.random() * Math.PI * 2,
-        energy: 100
-      };
-      gParticles.push(p); gScene.add(p); gUpdateCounts();
-    }
-
-    function gAddDM() {
-      const mat = new THREE.MeshPhongMaterial({ color: 0x3b0fa0, transparent: true, opacity: 0.25 });
-      const dm = new THREE.Mesh(new THREE.SphereGeometry(1.2, 32, 32), mat);
-      dm.position.set((Math.random() - 0.5) * G_TR * 2, (Math.random() - 0.5) * G_TR * 2, (Math.random() - 0.5) * 10);
-      gDM.push(dm); gScene.add(dm);
-    }
-
-    function gReset() {
-      [...gParticles, ...gDM, ...gPlasma].forEach(p => gScene.remove(p));
-      gParticles = []; gDM = []; gPlasma = []; gCollisions = 0; gUpdateCounts();
-    }
-
-    function gExplode(pos) {
-      for (let i = 0; i < 14; i++) {
-        const mat = new THREE.MeshPhongMaterial({ color: 0xffaa00, emissive: 0xff6600, emissiveIntensity: 1, transparent: true });
-        const p = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 8), mat);
-        p.position.copy(pos);
-        p.userData = {
-          v: new THREE.Vector3((Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.5),
-          life: 50, max: 50
-        };
-        gPlasma.push(p); gScene.add(p);
-      }
-    }
-
-    function gUpdateCounts() {
-      document.getElementById('g-pc').textContent = gParticles.length;
-      document.getElementById('g-cc').textContent = gCollisions;
-    }
-
-    function gLoop() {
-      requestAnimationFrame(gLoop);
-      const spd = document.getElementById('g-speed').value / 50;
-      const pwr = document.getElementById('g-power').value / 100;
-      gScene.rotation.y += 0.002;
-
-      for (let i = gParticles.length - 1; i >= 0; i--) {
-        const p = gParticles[i];
-        p.userData.angle += p.userData.speed * spd * p.userData.dir;
-        p.position.x = Math.cos(p.userData.angle) * G_TR;
-        p.position.y = Math.sin(p.userData.angle) * G_TR;
-        p.position.z = Math.sin(p.userData.phase) * 2;
-        p.userData.phase += 0.01 * p.userData.dir;
-        for (let j = i - 1; j >= 0; j--) {
-          if (p.position.distanceTo(gParticles[j].position) < 0.8) {
-            gExplode(p.position.clone());
-            p.userData.energy -= pwr * 12;
-            gParticles[j].userData.energy -= pwr * 12;
-            gPlaySound(); gCollisions++; gUpdateCounts();
-          }
+        try { renderer.render(scene, camera); } catch (err) {
+          canvas.hidden = true;
         }
-        if (p.userData.energy <= 0) { gScene.remove(p); gParticles.splice(i, 1); gUpdateCounts(); }
+      })();
+      } catch (err) {
+        document.getElementById('hero-canvas').hidden = true;
+        console.warn('Optional 3D hero unavailable; using CSS background.', err.message);
       }
-
-      for (let i = gPlasma.length - 1; i >= 0; i--) {
-        const p = gPlasma[i];
-        p.position.add(p.userData.v);
-        p.userData.life--;
-        p.material.opacity = p.userData.life / p.userData.max;
-        if (p.userData.life <= 0) { gScene.remove(p); gPlasma.splice(i, 1); }
-      }
-
-      gRend.render(gScene, gCam);
-    }
-
-    /* auto-start with 3 particles */
-    setTimeout(() => { gAddP(); gAddP(); gAddP(); }, 600);
+    })();
 
     /* ─── Contact form ─── */
     const contactForm = document.getElementById('contact-form');
@@ -2657,9 +2373,263 @@
         formMsg.className = 'form-msg form-err';
       }
 
+      formMsg.style.display = 'block';
       formBtn.disabled = false;
       formBtn.textContent = 'Send Message →';
     });
+
+    /* ─── GAME Three.js ─── */
+    let gScene, gCam, gRend, gParticles = [], gDM = [], gPlasma = [], gAudioCtx, gCollisions = 0;
+    const G_TR = 20;
+    let gameMode = 'pending', fallbackGame = null;
+    const gameStatus = document.getElementById('game-status');
+    const MAX_PARTICLES = 80;
+    function removeMesh(mesh) { gScene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); }
+
+    function gAudio() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) { gameStatus.textContent = 'Audio is unavailable in this browser.'; return; }
+      try {
+        if (!gAudioCtx) gAudioCtx = new Ctx();
+        if (gAudioCtx.state === 'suspended') gAudioCtx.resume().catch(() => {});
+        gameStatus.textContent = 'Audio enabled. Collisions may play a sound.';
+      } catch { gameStatus.textContent = 'Audio is unavailable in this browser.'; }
+    }
+    function gPlaySound() {
+      if (!gAudioCtx) return;
+      const o1 = gAudioCtx.createOscillator(), o2 = gAudioCtx.createOscillator(), g = gAudioCtx.createGain();
+      o1.connect(g); o2.connect(g); g.connect(gAudioCtx.destination);
+      o1.frequency.setValueAtTime(440 + Math.random() * 220, gAudioCtx.currentTime);
+      o2.frequency.setValueAtTime(220 + Math.random() * 110, gAudioCtx.currentTime);
+      o1.type = 'sine'; o2.type = 'square';
+      g.gain.setValueAtTime(0.1, gAudioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, gAudioCtx.currentTime + 0.3);
+      o1.start(); o2.start();
+      o1.stop(gAudioCtx.currentTime + 0.3);
+      o2.stop(gAudioCtx.currentTime + 0.3);
+    }
+
+    function initGame() {
+      try {
+      if (typeof THREE === 'undefined') throw new Error('Three.js unavailable');
+      const canvas = document.getElementById('game-canvas');
+      const w = canvas.clientWidth || canvas.parentElement.clientWidth;
+      const h = parseInt(getComputedStyle(canvas).height) || 360;
+
+      gScene = new THREE.Scene();
+      gCam = new THREE.PerspectiveCamera(75, w / h, 0.1, 1000);
+      gRend = new THREE.WebGLRenderer({ canvas, antialias: true });
+      gRend.setSize(w, h, false);
+      gRend.setPixelRatio(Math.min(devicePixelRatio, 2));
+      gRend.setClearColor(0x000000, 1);
+
+      const tubeMat = new THREE.MeshPhongMaterial({ color: 0x06d6a0, transparent: true, opacity: 0.1, wireframe: true });
+      gScene.add(new THREE.Mesh(new THREE.TorusGeometry(G_TR, 2, 32, 100), tubeMat));
+
+      const pl = new THREE.PointLight(0xffffff, 1); pl.position.set(0, 0, 50); gScene.add(pl);
+      gScene.add(new THREE.AmbientLight(0x111111));
+      gCam.position.z = 50;
+
+      window.addEventListener('resize', () => {
+        if (gameMode !== 'webgl' || !canvas.parentElement) return;
+        const cw = canvas.clientWidth || canvas.parentElement.clientWidth;
+        const ch = parseInt(getComputedStyle(canvas).height) || 360;
+        gCam.aspect = cw / ch;
+        gCam.updateProjectionMatrix();
+        gRend.setSize(cw, ch, false);
+      });
+
+      gameMode = 'webgl';
+      gameStatus.textContent = '3D simulation · Add particles to explore collisions.';
+      gLoop();
+      } catch (err) {
+        console.warn('3D simulation unavailable; switching to Canvas 2D.', err.message);
+        startCanvasFallback();
+      }
+    }
+
+    function gAddP() {
+      if (gameMode === '2d') { fallbackGame.add(); return; }
+      if (gameMode !== 'webgl' || gParticles.length >= MAX_PARTICLES) return;
+      const cols = [0x06d6a0, 0x5b8dee, 0x8b5cf6, 0xf97316];
+      const col = cols[Math.floor(Math.random() * cols.length)];
+      const mat = new THREE.MeshPhongMaterial({ color: col, emissive: col, emissiveIntensity: 0.6 });
+      const p = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 16), mat);
+      p.userData = {
+        angle: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.02 + 0.01,
+        dir: Math.random() > 0.5 ? 1 : -1,
+        phase: Math.random() * Math.PI * 2,
+        energy: 100
+      };
+      gParticles.push(p); gScene.add(p); gUpdateCounts();
+    }
+
+    function gAddDM() {
+      if (gameMode === '2d') { fallbackGame.darkMatter(); return; }
+      if (gameMode !== 'webgl' || gDM.length >= 20) return;
+      const mat = new THREE.MeshPhongMaterial({ color: 0x3b0fa0, transparent: true, opacity: 0.25 });
+      const dm = new THREE.Mesh(new THREE.SphereGeometry(1.2, 32, 32), mat);
+      dm.position.set((Math.random() - 0.5) * G_TR * 2, (Math.random() - 0.5) * G_TR * 2, (Math.random() - 0.5) * 10);
+      gDM.push(dm); gScene.add(dm);
+    }
+
+    function gReset() {
+      if (gameMode === '2d') { fallbackGame.reset(); return; }
+      if (gameMode !== 'webgl') return;
+      [...gParticles, ...gDM, ...gPlasma].forEach(removeMesh);
+      gParticles = []; gDM = []; gPlasma = []; gCollisions = 0; gUpdateCounts();
+    }
+
+    function gExplode(pos) {
+      if (gPlasma.length >= 280) return;
+      for (let i = 0; i < 14; i++) {
+        const mat = new THREE.MeshPhongMaterial({ color: 0xffaa00, emissive: 0xff6600, emissiveIntensity: 1, transparent: true });
+        const p = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 8), mat);
+        p.position.copy(pos);
+        p.userData = {
+          v: new THREE.Vector3((Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.5),
+          life: 50, max: 50
+        };
+        gPlasma.push(p); gScene.add(p);
+      }
+    }
+
+    function gUpdateCounts() {
+      document.getElementById('g-pc').textContent = gParticles.length;
+      document.getElementById('g-cc').textContent = gCollisions;
+    }
+
+    function gLoop() {
+      if (gameMode !== 'webgl') return;
+      requestAnimationFrame(gLoop);
+      const bounds = document.getElementById('game-canvas').getBoundingClientRect();
+      if (document.hidden || bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+      const spd = document.getElementById('g-speed').value / 50;
+      const pwr = document.getElementById('g-power').value / 100;
+      gScene.rotation.y += 0.002;
+
+      for (let i = gParticles.length - 1; i >= 0; i--) {
+        const p = gParticles[i];
+        p.userData.angle += p.userData.speed * spd * p.userData.dir;
+        p.position.x = Math.cos(p.userData.angle) * G_TR;
+        p.position.y = Math.sin(p.userData.angle) * G_TR;
+        p.position.z = Math.sin(p.userData.phase) * 2;
+        p.userData.phase += 0.01 * p.userData.dir;
+        for (let j = i - 1; j >= 0; j--) {
+          if (p.position.distanceTo(gParticles[j].position) < 0.8) {
+            gExplode(p.position.clone());
+            p.userData.energy -= pwr * 12;
+            gParticles[j].userData.energy -= pwr * 12;
+            gPlaySound(); gCollisions++; gUpdateCounts();
+          }
+        }
+        if (p.userData.energy <= 0) { removeMesh(p); gParticles.splice(i, 1); gUpdateCounts(); }
+      }
+
+      for (let i = gPlasma.length - 1; i >= 0; i--) {
+        const p = gPlasma[i];
+        p.position.add(p.userData.v);
+        p.userData.life--;
+        p.material.opacity = p.userData.life / p.userData.max;
+        if (p.userData.life <= 0) { removeMesh(p); gPlasma.splice(i, 1); }
+      }
+
+      try { gRend.render(gScene, gCam); }
+      catch (err) { startCanvasFallback(); }
+    }
+
+    /* Canvas 2D fallback: no WebGL or GPU required. */
+    function startCanvasFallback() {
+      if (gameMode === '2d' || gameMode === 'unavailable') return;
+      if (gRend) { try { gRend.dispose(); } catch {} }
+      const oldCanvas = document.getElementById('game-canvas');
+      const canvas = oldCanvas.cloneNode(false);
+      oldCanvas.replaceWith(canvas);
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        gameMode = 'unavailable';
+        gameStatus.textContent = 'This browser cannot render the simulation.';
+        document.querySelectorAll('.game-controls button, .game-controls input').forEach(el => { el.disabled = true; });
+        return;
+      }
+      gameMode = '2d';
+      gameStatus.textContent = '2D compatibility mode · Add particles and adjust the controls.';
+      let particles = [], matter = [], sparks = [], count = 0, contacts = new Set(), nextId = 0;
+      let w = 0, h = 0, ratio = 1, lastTime = null;
+      const colors = ['#06d6a0','#5b8dee','#a78bfa','#f97316'];
+      function resize() {
+        const bounds = canvas.getBoundingClientRect();
+        w = Math.max(1,bounds.width); h = Math.max(1,bounds.height);
+        ratio = Math.min(window.devicePixelRatio || 1,2);
+        canvas.width = Math.round(w * ratio);
+        canvas.height = Math.round(h * ratio);
+        ctx.setTransform(ratio,0,0,ratio,0,0);
+      }
+      function counts() {
+        document.getElementById('g-pc').textContent = particles.length;
+        document.getElementById('g-cc').textContent = count;
+      }
+      fallbackGame = {
+        add() {
+          if (particles.length >= MAX_PARTICLES) return;
+          particles.push({id:nextId++,a:Math.random()*Math.PI*2,v:(Math.random()>.5?1:-1)*(.35+Math.random()*.65),color:colors[Math.floor(Math.random()*colors.length)],phase:Math.random()*Math.PI*2,energy:100,x:0,y:0});
+          counts();
+        },
+        darkMatter() { if (matter.length<20) matter.push({x:Math.random(),y:Math.random(),r:8+Math.random()*14}); },
+        reset() { particles=[]; matter=[]; sparks=[]; contacts.clear(); count=0; counts(); }
+      };
+      window.addEventListener('resize',resize);
+      resize();
+      function frame(now) {
+        requestAnimationFrame(frame);
+        const bounds=canvas.getBoundingClientRect();
+        const dt=Math.min(.04,lastTime===null?0:(now-lastTime)/1000);
+        lastTime=now;
+        if (document.hidden || bounds.bottom<0 || bounds.top>window.innerHeight) return;
+        const speed=Number(document.getElementById('g-speed').value)/100;
+        const power=Number(document.getElementById('g-power').value)/100;
+        const radius=Math.min(w,h)*.34, rx=Math.min(w*.40,radius*1.4), ry=radius*.85;
+        const cx=w/2,cy=h/2;
+        ctx.fillStyle='#030a12'; ctx.fillRect(0,0,w,h);
+        ctx.strokeStyle='#164e63'; ctx.lineWidth=1.5;
+        for (let j=0;j<3;j++) { ctx.beginPath();ctx.ellipse(cx,cy,rx+j*5,ry+j*3,0,0,Math.PI*2);ctx.stroke(); }
+        for (const m of matter) { ctx.fillStyle='#6d28d966';ctx.beginPath();ctx.arc(m.x*w,m.y*h,m.r,0,Math.PI*2);ctx.fill(); }
+        for (const p of particles) {
+          p.a+=p.v*dt*speed;
+          p.x=cx+Math.cos(p.a)*rx; p.y=cy+Math.sin(p.a)*ry;
+          ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=12;
+          ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fill();
+        }
+        ctx.shadowBlur=0;
+        const nextContacts=new Set();
+        for(let i=0;i<particles.length;i++) for(let j=i+1;j<particles.length;j++){
+          const p=particles[i],q=particles[j],key=p.id+':'+q.id;
+          if(Math.hypot(p.x-q.x,p.y-q.y)<10){
+            nextContacts.add(key);
+            if(!contacts.has(key)){
+              count++;p.energy-=power*12;q.energy-=power*12;
+              for(let k=0;k<8 && sparks.length<180;k++) sparks.push({x:p.x,y:p.y,vx:(Math.random()-.5)*100,vy:(Math.random()-.5)*100,life:.35});
+              gPlaySound();
+            }
+          }
+        }
+        contacts=nextContacts;
+        particles=particles.filter(p=>p.energy>0);
+        for(let i=sparks.length-1;i>=0;i--){
+          const p=sparks[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+          if(p.life<=0){sparks.splice(i,1);continue;}
+          ctx.globalAlpha=p.life/.35;ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill();
+        }
+        ctx.globalAlpha=1;counts();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // Core navigation, content, and contact handlers are already installed.
+    initGame();
+    if (gameMode === '2d' || gameMode === 'webgl') { gAddP(); gAddP(); gAddP(); }
+
   </script>
 </body>
 
